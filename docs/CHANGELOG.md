@@ -2,7 +2,7 @@
 
 Wszystkie istotne zmiany w projekcie SportRent są dokumentowane w tym pliku.
 
-##  [0.6.0] — 2026-12-02
+##  [0.6.0] — 2026.12.02
 
 ### Added
 - Zaproponowano zmianę CR-01 dotyczącą informacji o stanie technicznym sprzętu.
