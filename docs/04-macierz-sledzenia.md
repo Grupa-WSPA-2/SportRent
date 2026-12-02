@@ -79,7 +79,9 @@ Wymagania niefunkcjonalne dotyczą jakości i sposobu działania całego systemu
 | US-10 | Jako pracownik chcę zapisywać informacje o uszkodzeniach sprzętu, aby kontrolować jego stan techniczny. | FR-13 |
 | US-11 | Jako pracownik chcę przeglądać aktualne wypożyczenia i terminy zwrotu, aby kontrolować wypożyczony sprzęt. | FR-15 |
 
+
 ## 7. Podsumowanie
+
 
 Macierz śledzenia wymagań przedstawia powiązania pomiędzy potrzebami użytkowników, wymaganiami funkcjonalnymi i niefunkcjonalnymi, regułami biznesowymi, historyjkami użytkownika, przypadkami użycia (PU) oraz procesami biznesowymi.
 
