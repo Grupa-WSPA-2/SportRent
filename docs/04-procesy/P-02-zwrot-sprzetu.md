@@ -5,6 +5,7 @@
 ## Cel procesu
 Rejestracja zwrotu wypożyczonego sprzętu, kontrola terminowości i stanu technicznego oraz przywrócenie dostępności sprzętu w katalogu.
 
+
 ## Wyzwalacz (zdarzenie początkowe)
 Klient przynosi wypożyczony sprzęt do punktu zwrotu.
 
