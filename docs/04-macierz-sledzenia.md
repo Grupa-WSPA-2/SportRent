@@ -49,7 +49,7 @@ Macierz umożliwia sprawdzenie, czy wszystkie wymagania zostały uwzględnione w
 | N-09 | NFR-07 | Łatwość utrzymania (Maintainability) | Should |
 | N-10 | NFR-08 | Niezawodność (Reliability) | Should |
 
-Wymagania niefunkcjonalne dotyczą jakości i sposobu działania całego systemu, dlatego nie są przypisane do pojedynczego procesu biznesowego.
+Wymagania niefunkcjonalne dotyczą jakości i sposobu działania całego systemu, dlatego nie są przypisane do pojedynczego procesu biznesowego...
 
 ## 5. Powiązania reguł biznesowych
 
