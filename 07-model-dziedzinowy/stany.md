@@ -9,3 +9,6 @@ Stan początkowy	Stan docelowy	Zdarzenie	Warunek	Kto / co	Powiązane wymagania
 AKTYWNE	PRZETERMINOWANE	Upływ terminu zwrotu	Minął planowanyTerminZwrotu, sprzęt nie został zwrócony	System / kontrola terminów	FR-15, N-06
 AKTYWNE	ZAKONCZONE	Rejestracja zwrotu	Sprzęt został oddany do wypożyczalni	Pracownik	FR-11, FR-12, BR-05
 PRZETERMINOWANE	ZAKONCZONE	Rejestracja zwrotu	Sprzęt został oddany po terminie	Pracownik	FR-11, FR-12, BR-05
+
+Decyzja projektowa
+Nie wprowadzamy osobnego stanu USZKODZONE dla samego Wypożyczenia, ponieważ uszkodzenie dotyczy stanu Sprzętu sportowego (Uszkodzenie oraz status USZKODZONY na SprzetSportowy, zgodnie z BR-06). Samo wypożyczenie po przyjęciu sprzętu przechodzi w stan ZAKONCZONE, a ewentualna usterka jest zapisywana jako powiązane Uszkodzenie (FR-13).
