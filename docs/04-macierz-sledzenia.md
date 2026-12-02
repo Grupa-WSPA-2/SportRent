@@ -82,29 +82,10 @@ Wymagania niefunkcjonalne dotyczą jakości i sposobu działania całego systemu
 | US-11 | Jako pracownik chcę przeglądać aktualne wypożyczenia i terminy zwrotu, aby kontrolować wypożyczony sprzęt. | FR-15 |
 | US-12 | Jako pracownik chcę określać i aktualizować stan techniczny sprzętu, aby kontrolować jego sprawność i bezpieczeństwo użytkowania. | FR-16 |
 
-## 7. Powiązanie zmiany CR-01
 
-**CR-01 — Dodanie informacji o stanie technicznym sprzętu**
+## 7. Podsumowanie
 
-Zmiana CR-01 rozszerza wymagania systemu o możliwość określania i aktualizowania stanu technicznego sprzętu.
-
-Zmiana obejmuje:
-- dodanie wymagania FR-16;
-- dodanie historyjki użytkownika US-12;
-- aktualizację reguły biznesowej BR-06;
-- uwzględnienie stanów technicznych sprzętu w modelu dziedzinowym;
-- aktualizację powiązań w macierzy śledzenia wymagań.
-
-Proponowane wartości stanu technicznego:
-- Dobry;
-- Uszkodzony;
-- Wymaga kontroli.
-
-Zmiana CR-01 wymaga zatwierdzenia przez zespół i powinna zostać uwzględniona w dokumentacji po zakończeniu przeglądu Pull Request.
-
-## 8. Podsumowanie
-
-Macierz śledzenia wymagań przedstawia powiązania pomiędzy potrzebami użytkowników, wymaganiami funkcjonalnymi i niefunkcjonalnymi, regułami biznesowymi, historyjkami użytkownika, przypadkami użycia (PU), procesami biznesowymi oraz klasami i stanami modelu dziedzinowego.
+Macierz śledzenia wymagań przedstawia powiązania pomiędzy potrzebami użytkowników, wymaganiami funkcjonalnymi i niefunkcjonalnymi, regułami biznesowymi, historyjkami użytkownika, przypadkami użycia (PU) oraz procesami biznesowymi.
 
 Dzięki macierzy możliwe jest sprawdzenie kompletności wymagań oraz kontrolowanie ich realizacji na kolejnych etapach projektu SportRent.
 
