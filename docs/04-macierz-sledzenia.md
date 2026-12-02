@@ -1,12 +1,13 @@
 # Macierz śledzenia wymagań — SportRent
 
 **Projekt:** System wypożyczalni sprzętu sportowego  
+**Wersja:** 0.4
 
 ## 1. Cel dokumentu
 
-Celem macierzy śledzenia wymagań jest przedstawienie powiązań pomiędzy potrzebami użytkowników, wymaganiami systemowymi, historyjkami użytkownika oraz procesami biznesowymi.
+Celem macierzy śledzenia wymagań jest przedstawienie powiązań pomiędzy potrzebami użytkowników, wymaganiami systemowymi, historyjkami użytkownika, procesami biznesowymi, przypadkami użycia oraz klasami i stanami modelu dziedzinowego.
 
-Macierz umożliwia sprawdzenie, czy wszystkie wymagania zostały uwzględnione w projekcie SportRent i powiązane z odpowiednimi procesami.
+Macierz umożliwia sprawdzenie, czy wszystkie wymagania zostały uwzględnione w projekcie SportRent i powiązane z odpowiednimi elementami dokumentacji.
 
 ## 2. Legenda procesów
 
@@ -18,23 +19,24 @@ Macierz umożliwia sprawdzenie, czy wszystkie wymagania zostały uwzględnione w
 
 ## 3. Macierz śledzenia wymagań funkcjonalnych
 
-| Potrzeba | Wymaganie | Historyjka użytkownika | MoSCoW | Proces | PU |
-|---|---|---|---|---|---|
-| N-01 | FR-01 | US-01 | Must | P-01 | PU-01 |
-| N-01 | FR-02 | — | Should | P-01 | PU-01 |
-| N-02 | FR-03 | US-02 | Must | P-01 | PU-01 |
-| N-02 | FR-04 | — | Should | P-01 | PU-01 |
-| N-03 | FR-05 | US-03 | Must | P-03 | PU-06 |
-| N-03 | FR-06 | US-04 | Must | P-03 | PU-06 |
-| N-01, N-03 | FR-07 | US-05 | Must | P-01, P-02, P-03 | PU-04, PU-05, PU-06 |
-| N-04 | FR-08 | US-06 | Must | P-01 | PU-02, PU-04 |
-| N-04 | FR-09 | US-07 | Must | P-01 | PU-02, PU-04 |
-| N-06 | FR-10 | US-07 | Must | P-01 | PU-02, PU-04 |
-| N-05 | FR-11 | US-08 | Must | P-02 | PU-05 |
-| N-01, N-05 | FR-12 | US-09 | Must | P-02 | PU-05 |
-| N-07 | FR-13 | US-10 | Must | P-02 | PU-05 |
-| N-08 | FR-14 | — | Should | P-02 | PU-05 |
-| N-04, N-06 | FR-15 | US-11 | Must | P-01, P-02 | PU-04, PU-05 |
+| Potrzeba | Wymaganie | Historyjka użytkownika | MoSCoW | Proces | PU | Klasa / stan |
+|---|---|---|---|---|---|---|
+| N-01 | FR-01 | US-01 | Must | P-01 | PU-01 | Sprzęt / Dostępny |
+| N-01 | FR-02 | — | Should | P-01 | PU-01 | Sprzęt |
+| N-02 | FR-03 | US-02 | Must | P-01 | PU-01 | Sprzęt |
+| N-02 | FR-04 | — | Should | P-01 | PU-01 | Sprzęt |
+| N-03 | FR-05 | US-03 | Must | P-03 | PU-06 | Sprzęt |
+| N-03 | FR-06 | US-04 | Must | P-03 | PU-06 | Sprzęt |
+| N-01, N-03 | FR-07 | US-05 | Must | P-01, P-02, P-03 | PU-04, PU-05, PU-06 | Sprzęt / Dostępny, Wypożyczony |
+| N-04 | FR-08 | US-06 | Must | P-01 | PU-02, PU-04 | Wypożyczenie / Aktywne |
+| N-04 | FR-09 | US-07 | Must | P-01 | PU-02, PU-04 | Wypożyczenie |
+| N-06 | FR-10 | US-07 | Must | P-01 | PU-02, PU-04 | Wypożyczenie / Aktywne |
+| N-05 | FR-11 | US-08 | Must | P-02 | PU-05 | Wypożyczenie / Zwrócone |
+| N-01, N-05 | FR-12 | US-09 | Must | P-02 | PU-05 | Sprzęt / Dostępny |
+| N-07 | FR-13 | US-10 | Must | P-02 | PU-05 | Sprzęt / Uszkodzony |
+| N-08 | FR-14 | — | Should | P-02 | PU-05 | Wypożyczenie / Zwrócone |
+| N-04, N-06 | FR-15 | US-11 | Must | P-01, P-02 | PU-04, PU-05 | Wypożyczenie / Aktywne |
+| N-02, N-03, N-07 | FR-16 | US-12 | Should | P-01, P-02, P-03 | PU-01, PU-05, PU-06 | Sprzęt / Dobry, Uszkodzony, Wymaga kontroli |
 
 ## 4. Macierz śledzenia wymagań niefunkcjonalnych
 
@@ -49,7 +51,7 @@ Macierz umożliwia sprawdzenie, czy wszystkie wymagania zostały uwzględnione w
 | N-09 | NFR-07 | Łatwość utrzymania (Maintainability) | Should |
 | N-10 | NFR-08 | Niezawodność (Reliability) | Should |
 
-Wymagania niefunkcjonalne dotyczą jakości i sposobu działania całego systemu, dlatego nie są przypisane do pojedynczego procesu biznesowego.
+Wymagania niefunkcjonalne dotyczą jakości i sposobu działania całego systemu, dlatego nie są przypisane do pojedynczego procesu biznesowego ani konkretnego stanu obiektu.
 
 ## 5. Powiązania reguł biznesowych
 
@@ -60,7 +62,7 @@ Wymagania niefunkcjonalne dotyczą jakości i sposobu działania całego systemu
 | BR-03 | FR-08 |
 | BR-04 | FR-09, FR-10 |
 | BR-05 | FR-11, FR-12 |
-| BR-06 | FR-07, FR-13 |
+| BR-06 | FR-07, FR-13, FR-16 |
 | BR-07 | FR-08, FR-14 |
 
 ## 6. Powiązania historyjek użytkownika
@@ -78,10 +80,31 @@ Wymagania niefunkcjonalne dotyczą jakości i sposobu działania całego systemu
 | US-09 | Jako pracownik chcę aktualizować dostępność sprzętu po jego zwrocie, aby inni klienci mogli go wypożyczyć. | FR-12 |
 | US-10 | Jako pracownik chcę zapisywać informacje o uszkodzeniach sprzętu, aby kontrolować jego stan techniczny. | FR-13 |
 | US-11 | Jako pracownik chcę przeglądać aktualne wypożyczenia i terminy zwrotu, aby kontrolować wypożyczony sprzęt. | FR-15 |
+| US-12 | Jako pracownik chcę określać i aktualizować stan techniczny sprzętu, aby kontrolować jego sprawność i bezpieczeństwo użytkowania. | FR-16 |
 
-## 7. Podsumowanie
+## 7. Powiązanie zmiany CR-01
 
-Macierz śledzenia wymagań przedstawia powiązania pomiędzy potrzebami użytkowników, wymaganiami funkcjonalnymi i niefunkcjonalnymi, regułami biznesowymi, historyjkami użytkownika, przypadkami użycia (PU) oraz procesami biznesowymi.
+**CR-01 — Dodanie informacji o stanie technicznym sprzętu**
+
+Zmiana CR-01 rozszerza wymagania systemu o możliwość określania i aktualizowania stanu technicznego sprzętu.
+
+Zmiana obejmuje:
+- dodanie wymagania FR-16;
+- dodanie historyjki użytkownika US-12;
+- aktualizację reguły biznesowej BR-06;
+- uwzględnienie stanów technicznych sprzętu w modelu dziedzinowym;
+- aktualizację powiązań w macierzy śledzenia wymagań.
+
+Proponowane wartości stanu technicznego:
+- Dobry;
+- Uszkodzony;
+- Wymaga kontroli.
+
+Zmiana CR-01 wymaga zatwierdzenia przez zespół i powinna zostać uwzględniona w dokumentacji po zakończeniu przeglądu Pull Request.
+
+## 8. Podsumowanie
+
+Macierz śledzenia wymagań przedstawia powiązania pomiędzy potrzebami użytkowników, wymaganiami funkcjonalnymi i niefunkcjonalnymi, regułami biznesowymi, historyjkami użytkownika, przypadkami użycia (PU), procesami biznesowymi oraz klasami i stanami modelu dziedzinowego.
 
 Dzięki macierzy możliwe jest sprawdzenie kompletności wymagań oraz kontrolowanie ich realizacji na kolejnych etapach projektu SportRent.
 
