@@ -21,6 +21,7 @@ Klient chce wypożyczyć sprzęt lub odzież sportową.
 
 Źródło: [P-01-wypozyczenie-sprzetu.bpmn](P-01-wypozyczenie-sprzetu.bpmn) (wykonano w bpmn.io)
 
+
 ## Kroki procesu
 
 | Krok | Tor | Typ zadania | Opis | Wymagania |
