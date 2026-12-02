@@ -6,7 +6,7 @@
 ## PU-01: Przeglądanie katalogu i sprawdzanie dostępności sprzętu
 
 * **Aktor główny:** Klient (niezalogowany lub zalogowany)
-* **Aktorzy pomocniczy:** Brak
+* **Aktorzy pomocniczy:** Brak.
 * **Cel:** Wyszukanie odpowiedniego sprzętu sportowego oraz sprawdzenie jego dostępności w wybranym terminie.
 * **Warunki początkowe:** System jest dostępny online; w bazie znajduje się co najmniej jeden aktywny przedmiot.
 * **Warunki końcowe:** Klient widzi listę dostępnego sprzętu wraz z ceną za dobę i wysokością kaucji.

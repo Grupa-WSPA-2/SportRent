@@ -1,6 +1,6 @@
 # P-01: Wypożyczenie sprzętu sportowego (TO-BE)
 
-**Wersja:** 0.2 · **Właściciel:** @NzDDD;@Bohdan52;Andrusha0500;@rostik88afk · **Powiązane:** P-00 (AS-IS), P-02
+**Wersja:** 0.2 · **Właściciel:** @NzDDD;@Bohdan52;Andrusha0500;@rostik88afk · **Powiązane:** P-00 (AS-IS), P-02 .
 
 ## Cel procesu
 Umożliwienie klientowi samodzielnego sprawdzenia oferty i dostępności sprzętu online oraz sprawna rejestracja wypożyczenia przez pracownika w systemie SportRent.
