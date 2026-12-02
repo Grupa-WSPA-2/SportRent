@@ -1,6 +1,6 @@
 # Wymagania systemu SportRent
 
-Wersja: 0.3
+**Wersja:** 0.4
 
 ## 1. Lista potrzeb klienta
 
@@ -43,10 +43,12 @@ Priorytety według metody MoSCoW:
 | FR-13 | System powinien umożliwiać pracownikowi zapisanie informacji o uszkodzeniu sprzętu. | N-07 | Must |
 | FR-14 | System powinien umożliwiać przeglądanie historii wypożyczeń. | N-08 | Should |
 | FR-15 | System powinien umożliwiać pracownikowi przeglądanie aktualnych wypożyczeń wraz z terminami zwrotu. | N-04, N-06 | Must |
+| FR-16 | System powinien umożliwiać pracownikowi określanie i aktualizowanie stanu technicznego sprzętu oraz wyświetlać tę informację klientowi. | N-02, N-03, N-07 | Should |
 
 ## 3. Wymagania niefunkcjonalne (NFR)
 
 Kategorie oparte na modelu jakości ISO/IEC 25010.
+
 | ID | Wymaganie | Potrzeba | Kategoria ISO/IEC 25010 |
 |---|---|---|---|
 | NFR-01 | Nowy użytkownik powinien być w stanie wykonać podstawowe czynności w systemie bez korzystania z instrukcji. | N-09 | Użyteczność (Usability) |
@@ -69,7 +71,7 @@ Reguły biznesowe określają zasady działania wypożyczalni niezależnie od sp
 | BR-03 | Wypożyczenie sprzętu może zostać zarejestrowane wyłącznie dla istniejącego klienta. | FR-08 |
 | BR-04 | Każde wypożyczenie musi posiadać datę rozpoczęcia oraz planowany termin zwrotu. | FR-09, FR-10 |
 | BR-05 | Po zarejestrowaniu zwrotu system powinien zaktualizować status sprzętu. | FR-11, FR-12 |
-| BR-06 | Uszkodzony sprzęt nie może otrzymać statusu „Dostępny”, dopóki nie zostanie uznany za sprawny przez pracownika. | FR-07, FR-13 |
+| BR-06 | Sprzęt oznaczony jako uszkodzony lub wymagający kontroli nie może otrzymać statusu „Dostępny”, dopóki pracownik nie potwierdzi, że jest sprawny. | FR-07, FR-13, FR-16 |
 | BR-07 | Każde wypożyczenie musi być powiązane z konkretnym klientem i konkretnym egzemplarzem sprzętu. | FR-08, FR-14 |
 
 ## 5. Historyjki użytkownika (User Stories)
@@ -89,75 +91,87 @@ Historyjki użytkownika opisują funkcjonalności z perspektywy osób korzystaj�
 | US-09 | Jako pracownik chcę, aby status sprzętu aktualizował się po zwrocie, aby jego dostępność była prawidłowa. | FR-12 | Must |
 | US-10 | Jako pracownik chcę zapisywać informacje o uszkodzeniach, aby uszkodzony sprzęt nie był ponownie wypożyczany. | FR-13 | Must |
 | US-11 | Jako pracownik chcę przeglądać aktualne wypożyczenia i terminy zwrotów, aby kontrolować wypożyczony sprzęt. | FR-15 | Must |
+| US-12 | Jako pracownik chcę określać i aktualizować stan techniczny sprzętu, aby kontrolować jego sprawność i bezpieczeństwo użytkowania. | FR-16 | Should |
 
 ### 5.1. Kryteria akceptacji — Given / When / Then
+
 Kryteria akceptacji określają warunki, które muszą zostać spełnione, aby uznać daną funkcjonalność za poprawnie działającą.
 
-US-01 — Przeglądanie dostępnego sprzętu
+**US-01 — Przeglądanie dostępnego sprzętu**
 
 - Given: Użytkownik otworzył listę sprzętu.
 - When: System pobiera dostępne egzemplarze.
 - Then: System wyświetla listę sprzętu, którego status to „Dostępny”.
 
-US-02 — Szczegóły sprzętu
+**US-02 — Szczegóły sprzętu**
 
 - Given: Użytkownik widzi listę sprzętu.
 - When: Wybiera konkretny egzemplarz.
 - Then: System wyświetla jego nazwę, kategorię, opis i aktualny status.
 
-US-03 — Dodawanie sprzętu
+**US-03 — Dodawanie sprzętu**
 
 - Given: Pracownik jest zalogowany i posiada odpowiednie uprawnienia.
 - When: Wprowadza poprawne dane nowego sprzętu i zapisuje formularz.
 - Then: System zapisuje sprzęt i nadaje mu unikalny identyfikator.
 
-US-04 — Edycja danych sprzętu
+**US-04 — Edycja danych sprzętu**
 
 - Given: Sprzęt istnieje w systemie.
 - When: Uprawniony pracownik zmienia jego dane i zapisuje zmiany.
 - Then: System zapisuje zaktualizowane informacje.
 
-US-05 — Zmiana statusu sprzętu
+**US-05 — Zmiana statusu sprzętu**
 
 - Given: Pracownik wybrał istniejący egzemplarz sprzętu.
 - When: Zmienia jego status na dozwolony status.
 - Then: System zapisuje nowy status i aktualizuje informację o dostępności.
 
-US-06 — Rejestrowanie wypożyczenia
+**US-06 — Rejestrowanie wypożyczenia**
 
 - Given: Klient istnieje w systemie, a wybrany sprzęt ma status „Dostępny”.
 - When: Pracownik rejestruje wypożyczenie.
 - Then: System zapisuje wypożyczenie i zmienia status sprzętu na „Wypożyczony”.
 
-US-07 — Zapisywanie dat wypożyczenia
+**US-07 — Zapisywanie dat wypożyczenia**
 
 - Given: Pracownik rejestruje nowe wypożyczenie.
 - When: Wprowadza datę rozpoczęcia i planowany termin zwrotu.
 - Then: System zapisuje obie daty przy danym wypożyczeniu.
 
-US-08 — Rejestrowanie zwrotu
+**US-08 — Rejestrowanie zwrotu**
 
 - Given: Istnieje aktywne wypożyczenie sprzętu.
 - When: Pracownik rejestruje zwrot.
 - Then: System zapisuje informację o zwrocie i aktualizuje status wypożyczenia.
 
-US-09 — Aktualizacja dostępności po zwrocie
+**US-09 — Aktualizacja dostępności po zwrocie**
 
 - Given: Pracownik zarejestrował zwrot sprzętu, który nie jest uszkodzony.
 - When: System przetwarza zwrot.
 - Then: Status sprzętu zostaje zmieniony na „Dostępny”.
 
-US-10 — Zapisywanie uszkodzeń
+**US-10 — Zapisywanie uszkodzeń**
 
 - Given: Pracownik stwierdził uszkodzenie zwróconego sprzętu.
 - When: Wprowadza informację o uszkodzeniu.
 - Then: System zapisuje informację, a sprzęt nie jest oznaczany jako dostępny.
 
-US-11 — Przegląd aktualnych wypożyczeń
+**US-11 — Przegląd aktualnych wypożyczeń**
 
 - Given: W systemie znajdują się zarejestrowane wypożyczenia.
 - When: Pracownik otwiera listę aktualnych wypożyczeń.
 - Then: System wyświetla aktywne wypożyczenia wraz z klientem, sprzętem i planowanym terminem zwrotu.
+
+**US-12 — Określanie stanu technicznego sprzętu**
+
+- Given: Pracownik wybrał istniejący egzemplarz sprzętu.
+- When: Określa lub aktualizuje jego stan techniczny.
+- Then: System zapisuje wybrany stan techniczny sprzętu.
+
+- Given: Sprzęt ma stan „Uszkodzony” lub „Wymaga kontroli”.
+- When: Pracownik próbuje ustawić status sprzętu jako „Dostępny”.
+- Then: System nie pozwala ustawić statusu „Dostępny”, dopóki pracownik nie potwierdzi, że sprzęt jest sprawny.
 
 ## 6. Uwagi i założenia
 
@@ -167,5 +181,4 @@ US-11 — Przegląd aktualnych wypożyczeń
 4. Wymagania dotyczące rezerwacji sprzętu z wyprzedzeniem, płatności, kaucji i automatycznych powiadomień nie zostały uwzględnione, ponieważ wymagają dodatkowego potwierdzenia.
 5. Priorytety MoSCoW mogą zostać zmienione po konsultacji z klientem i analizie procesów AS-IS / TO-BE.
 6. Kryteria Given/When/Then dotyczą wszystkich historyjek oznaczonych jako Must.
-
-   
+7. W ramach zmiany CR-01 zaproponowano rozszerzenie wymagań o FR-16 dotyczące stanu technicznego sprzętu. Zmiana wymaga zatwierdzenia przez zespół.
