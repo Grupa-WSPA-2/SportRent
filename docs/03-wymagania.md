@@ -44,6 +44,7 @@ Priorytety według metody MoSCoW:
 | FR-14 | System powinien umożliwiać przeglądanie historii wypożyczeń. | N-08 | Should |
 | FR-15 | System powinien umożliwiać pracownikowi przeglądanie aktualnych wypożyczeń wraz z terminami zwrotu. | N-04, N-06 | Must |
 
+
 ## 3. Wymagania niefunkcjonalne (NFR)
 
 Kategorie oparte na modelu jakości ISO/IEC 25010.
