@@ -31,6 +31,7 @@ Klient przynosi wypożyczony sprzęt do punktu zwrotu.
 | P-02.5 | Pracownik | użytkownika | Zarejestruj zwrot sprzętu w systemie | FR-11 |
 | P-02.6 | System SportRent | usługi | Zapisz zwrot w historii i zaktualizuj dostępność/status sprzętu | FR-11, FR-12, FR-07, FR-14 |
 
+
 ## Wyjątki i ścieżki alternatywne
 
 | Wyjątek | Gdzie w procesie | Reakcja systemu / procesu | Wymaganie |
