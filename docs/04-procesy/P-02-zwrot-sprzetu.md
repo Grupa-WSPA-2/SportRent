@@ -9,16 +9,16 @@ Rejestracja zwrotu wypożyczonego sprzętu, kontrola terminowości i stanu techn
 Klient przynosi wypożyczony sprzęt do punktu zwrotu.
 
 ## Uczestnicy (tory i pule)
-- **Pula: SportRent** (tory: *Klient*, *Pracownik wypożyczalni*, *System SportRent*)
+- **Pula: SportRent** (tory: *Klient*, *Pracownik wypożyczalni*, *System SportRent*).
 
 ## Wyniki (zdarzenia końcowe)
-- Zwrot zarejestrowany, sprzęt ponownie dostępny (sukces)
-- Zwrot zarejestrowany z opisem uszkodzenia, sprzęt wycofany/niedostępny
+- Zwrot zarejestrowany, sprzęt ponownie dostępny (sukces).
+- Zwrot zarejestrowany z opisem uszkodzenia, sprzęt wycofany/niedostępny.
 
 ## Diagram
-![P-02 Zwrot sprzętu](P-02-zwrot-sprzetu.svg)
+![P-02 Zwrot sprzętu](P-02-zwrot-sprzetu.svg).
 
-Źródło: [P-02-zwrot-sprzetu.bpmn](P-02-zwrot-sprzetu.bpmn) (wykonano w bpmn.io)
+Źródło: [P-02-zwrot-sprzetu.bpmn](P-02-zwrot-sprzetu.bpmn) (wykonano w bpmn.io).
 
 ## Kroki procesu
 
