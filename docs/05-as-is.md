@@ -47,6 +47,7 @@ Proces obejmuje następujące etapy:
 
 ## 6. Ograniczenia procesu AS-IS
 
+
 Obecny proces wymaga dużego zaangażowania pracowników. Informacje nie są przechowywane w jednym centralnym miejscu, co utrudnia szybkie wyszukiwanie danych, kontrolowanie dostępności sprzętu oraz monitorowanie terminów zwrotów.
 
 ## 7. Wnioski
