@@ -105,6 +105,7 @@ Odpowiedź klienta: Ponieważ pierwsza wersja systemu nie będzie obsługiwać r
 
 Pytanie: Jakie zasady dotyczące opłat za wypożyczanie sprzętu powinien uwzględniać system?
 
+
 Odpowiedź klienta: Zasady pobierania opłat nie zostały jeszcze ustalone. System w pierwszej wersji nie będzie obsługiwał płatności online.
 
 19. Opłaty za spóźniony zwrot
