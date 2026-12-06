@@ -13,3 +13,17 @@ markdown
 | OP-08 | `dodajSprzet` | Pracownik, Administrator | dane nowego sprzętu (numer, nazwa, opis, kategoria, cena) | nowy egzemplarz sprzętu | `DUPLIKAT_NUMERU` (BR-02), `BRAK_UPRAWNIEN` (NFR-03), `BLEDNE_DANE` (NFR-05) | PU-06, FR-05, US-03 |
 | OP-09 | `edytujSprzet` | Pracownik, Administrator | sprzęt, zaktualizowane dane | zaktualizowany sprzęt | `NIE_ZNALEZIONO_SPRZETU`, `BRAK_UPRAWNIEN` (NFR-03), `BLEDNE_DANE` (NFR-05) | PU-06, FR-06, US-04 |
 | OP-10 | `zmienStatusSprzetu` | Pracownik, Administrator | sprzęt, nowy status | zaktualizowany status sprzętu | `NIEDOZWOLONA_ZMIANA_STATUSU` (BR-01, BR-06), `BRAK_UPRAWNIEN` (NFR-03) | PU-06, FR-07, US-05 |
+| OP-11 | `wyszukajDostępnySprzęt` | Użytkownik | nazwa, kategoria, termin | Lista dostępnego sprzętu | BRAK_WYNIKÓW | PU-01 |
+| OP-12 | `utwórzRezerwację` | Użytkownik | sprzęt, dataOd, dataDo | Potwierdzenie rezerwacji | SPRZĘT_NIEDOSTĘPNY | PU-02 |
+| OP-13 | `zarejestrujPłatność` | Użytkownik | rezerwacja, kwota, metoda | Potwierdzenie płatności | PŁATNOŚĆ_ODRZUCONA | PU-03 |
+| OP-14 | `wydajSprzęt` | Pracownik | użytkownik, sprzęt, terminZwrotu | Potwierdzenie wydania | SPRZĘT_NIEDOSTĘPNY | PU-04 |
+| OP-15 | `zarejestrujZwrot` | Pracownik | wypożyczenie, dataZwrotu, stanTechniczny | Potwierdzenie zwrotu | WYPOŻYCZENIE_NIEAKTYWNE | PU-05 |
+| OP-16 | `sprawdźBlokadęUżytkownika` | System | użytkownik | Status blokady | UŻYTKOWNIK_ZABLOKOWANY | PU-02 / PU-04 |
+| OP-17 | `nałóżBlokadę` | System | użytkownik, dataZwrotu, terminZwrotu | Blokada na 30 dni | BLOKADA_JUŻ_AKTYWNA | PU-05 |
+| OP-18 | `zdejmijBlokadę` | Pracownik | użytkownik, uzasadnienie | Potwierdzenie zdjęcia blokady | BRAK_UZASADNIENIA, BLOKADA_NIEAKTYWNA | Nowy PU |
+| OP-19 | `pobierzHistorięWypożyczeń` | Użytkownik, Pracownik | użytkownik | Historia wypożyczeń | UŻYTKOWNIK_NIEZNANY | PU-01 |
+
+## Uwagi
+
+Operacje opisują zachowanie systemu z perspektywy aktorów. Nazwy operacji są czasownikowe. Każda operacja powinna być powiązana z odpowiednim przypadkiem użycia.
+
