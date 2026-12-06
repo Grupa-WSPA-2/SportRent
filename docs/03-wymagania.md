@@ -44,9 +44,9 @@ Priorytety według metody MoSCoW:
 | FR-14 | System powinien umożliwiać przeglądanie historii wypożyczeń. | N-08 | Should |
 | FR-15 | System powinien umożliwiać pracownikowi przeglądanie aktualnych wypożyczeń wraz z terminami zwrotu. | N-04, N-06 | Must |
 | FR-16 | System powinien umożliwiać pracownikowi określanie i aktualizowanie stanu technicznego sprzętu oraz wyświetlać tę informację klientowi. | N-02, N-03, N-07 | Should |
-| FR-17 | System musi automatycznie sprawdzić opóźnienie podczas rejestracji zwrotu sprzętu i nałożyć blokadę, jeśli opóźnienie przekracza 3 dni.
-| FR-18 | System musi sprawdzić, czy użytkownik posiada aktywną blokadę przed utworzeniem nowego wypożyczenia. W przypadku aktywnej blokady system odrzuca próbę wypożyczenia.
-| FR-19 | System musi umożliwić pracownikowi zdjęcie aktywnej blokady po podaniu uzasadnienia oraz zapisać dane pracownika i powód zdjęcia blokady.
+| FR-17 | System musi automatycznie sprawdzić opóźnienie podczas rejestracji zwrotu sprzętu i nałożyć blokadę, jeśli opóźnienie przekracza 3 dni. |  | Must |
+| FR-18 | System musi sprawdzić, czy użytkownik posiada aktywną blokadę przed utworzeniem nowego wypożyczenia. W przypadku aktywnej blokady system odrzuca próbę wypożyczenia. |  | Must |
+| FR-19 | System musi umożliwić pracownikowi zdjęcie aktywnej blokady po podaniu uzasadnienia oraz zapisać dane pracownika i powód zdjęcia blokady. |  | Must |
 
 ## 3. Wymagania niefunkcjonalne (NFR)
 
