@@ -1,7 +1,7 @@
 # Macierz śledzenia wymagań — SportRent
 
 **Projekt:** System wypożyczalni sprzętu sportowego  
-**Wersja:** 0.4
+**Wersja:** 0.5
 
 ## 1. Cel dokumentu
 
@@ -101,6 +101,30 @@ Proponowane wartości stanu technicznego:
 - Wymaga kontroli.
 
 Zmiana CR-01 wymaga zatwierdzenia przez zespół i powinna zostać uwzględniona w dokumentacji po zakończeniu przeglądu Pull Request.
+
+## Powiązanie wymagań z tabelami i ograniczeniami
+
+| Wymaganie | Tabela / ograniczenie |
+|---|---|
+| FR-01 | SPRZET — status dostępności |
+| FR-02 | SPRZET — nazwa, wyszukiwanie |
+| FR-03 | SPRZET — opis |
+| FR-04 | SPRZET — cena, CHECK cena >= 0 |
+| FR-05 | SPRZET — PK id_sprzetu |
+| FR-06 | SPRZET — aktualizacja danych |
+| FR-07 | SPRZET — status, kontrola aktywnego wypożyczenia |
+| FR-08 | WYPOZYCZENIE — FK id_uzytkownika, FK id_sprzetu |
+| FR-09 | WYPOZYCZENIE — data_wypozyczenia NOT NULL |
+| FR-10 | WYPOZYCZENIE — termin_zwrotu NOT NULL, CHECK dat |
+| FR-11 | WYPOZYCZENIE — data_zwrotu |
+| FR-12 | WYPOZYCZENIE, SPRZET — aktualizacja statusu |
+| FR-13 | WYPOZYCZENIE — opis_uszkodzenia |
+| FR-14 | WYPOZYCZENIE — FK id_uzytkownika |
+| FR-15 | WYPOZYCZENIE — status, termin_zwrotu |
+| FR-16 | SPRZET — stan_techniczny, ograniczenie dostępności |
+| FR-17* | UZYTKOWNIK — status konta, ograniczenie możliwości wypożyczania |
+
+\* FR-17 dotyczy CR-02 i powinno zostać dodane do macierzy dopiero po formalnym zatwierdzeniu oraz aktualizacji wymagań.
 
 ## 8. Podsumowanie
 
