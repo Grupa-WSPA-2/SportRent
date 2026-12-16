@@ -38,9 +38,9 @@ Macierz umożliwia sprawdzenie, czy wszystkie wymagania zostały uwzględnione w
 | N-08 | FR-14 | — | Should | P-02 | PU-05 | Wypożyczenie / Zwrócone | `WYPOZYCZENIE` — `FK id_uzytkownika`, historia wypożyczeń |
 | N-04, N-06 | FR-15 | US-11 | Must | P-01, P-02 | PU-04, PU-05 | Wypożyczenie / Aktywne | `WYPOZYCZENIE` — `status`, `termin_zwrotu` |
 | N-02, N-03, N-07 | FR-16 | US-12 | Should | P-01, P-02, P-03 | PU-01, PU-05, PU-06 | Sprzęt / Dobry, Uszkodzony, Wymaga kontroli | `SPRZET` — `stan_techniczny` (`CHECK` na wartości CR-01) |
-| N-04, N-10 | FR-17 | — | Must | P-01, P-04 | PU-04 | Użytkownik / Blokada | `UZYTKOWNIK` (`status`), `BLOKADA` (`data_od`, `data_do`, `data_zdjecia`) — weryfikacja aktywnej blokady przed wydaniem |
-| N-06, N-10 | FR-18 | — | Must | P-02, P-04 | PU-05 | Wypożyczenie / Blokada | `BLOKADA` (`id_uzytkownika`, `id_wypozyczenia`, `data_od`, `data_do`), `UZYTKOWNIK` — nałożenie blokady na 30 dni przy zwrocie > 3 dni po terminie (BR-08) |
-| N-04, N-10 | FR-19 | — | Should | P-04 | PU-04, PU-05 | Blokada / Użytkownik | `BLOKADA` (`data_zdjecia`, `zdjeta_przez`, `powod_zdjecia`) — `CHECK` wymagający osoby i uzasadnienia przy zdjęciu blokady (BR-09) |
+| — | FR-17 | US-13 | Must | P-02, P-04 | PU-05 | Wypożyczenie / Blokada | `WYPOZYCZENIE` (`termin_zwrotu`, `data_zwrotu`), `BLOKADA` (`data_od`, `data_do`) — sprawdzenie opóźnienia i nałożenie blokady przy zwrocie ponad 3 dni po terminie |
+| — | FR-18 | US-14 | Must | P-01, P-04 | PU-04 | Użytkownik / Blokada | `BLOKADA` (`id_uzytkownika`, `data_od`, `data_do`), `UZYTKOWNIK` — sprawdzenie aktywnej blokady przed utworzeniem wypożyczenia i odrzucenie próby (BR-08) |
+| — | FR-19 | US-15 | Must | P-04 | — | Blokada / Użytkownik / Pracownik | `BLOKADA` (`data_zdjecia`, `zdjeta_przez`, `powod_zdjecia`) — zdjęcie aktywnej blokady przez pracownika po podaniu uzasadnienia (BR-09) |
 
 ## 4. Macierz śledzenia wymagań niefunkcjonalnych
 
@@ -69,7 +69,7 @@ Wymagania niefunkcjonalne dotyczą jakości i sposobu działania całego systemu
 | BR-06 | FR-07, FR-13, FR-16 | `CHECK` na `SPRZET.stan_techniczny` (`DOBRY`, `USZKODZONY`, `WYMAGA_KONTROLI`) oraz blokada wydania niesprawnego sprzętu |
 | BR-07 | FR-08, FR-14 | `FOREIGN KEY` i `NOT NULL` na `WYPOZYCZENIE.id_uzytkownika` oraz `WYPOZYCZENIE.id_sprzetu` |
 | BR-08 | FR-17, FR-18 | Blokada na 30 dni przy zwrocie > 3 dni po terminie (`BLOKADA.data_do`, `UZYTKOWNIK.status = 'ZABLOKOWANY'`, weryfikacja przy wydaniu) |
-| BR-09 | FR-17, FR-19 | `CHECK` na `BLOKADA`: wypełnienie `data_zdjecia` wymaga podania `zdjeta_przez` (`FK`) oraz `powod_zdjecia` |
+| BR-09 | FR-19 | `CHECK` na `BLOKADA`: wypełnienie `data_zdjecia` wymaga podania `zdjeta_przez` (`FK`) oraz `powod_zdjecia` |
 
 ## 6. Powiązania historyjek użytkownika
 
@@ -87,6 +87,9 @@ Wymagania niefunkcjonalne dotyczą jakości i sposobu działania całego systemu
 | US-10 | Jako pracownik chcę zapisywać informacje o uszkodzeniach sprzętu, aby kontrolować jego stan techniczny. | FR-13 |
 | US-11 | Jako pracownik chcę przeglądać aktualne wypożyczenia i terminy zwrotu, aby kontrolować wypożyczony sprzęt. | FR-15 |
 | US-12 | Jako pracownik chcę określać i aktualizować stan techniczny sprzętu, aby kontrolować jego sprawność i bezpieczeństwo użytkowania. | FR-16 |
+| US-13 | Jako pracownik chcę, aby system sprawdzał opóźnienie przy rejestrowaniu zwrotu i nakładał blokadę po przekroczeniu 3 dni opóźnienia, aby egzekwować zasady wypożyczalni. | FR-17 |
+| US-14 | Jako pracownik chcę, aby system sprawdzał aktywną blokadę klienta przed utworzeniem wypożyczenia, aby nie wypożyczać sprzętu osobie z zablokowanym kontem. | FR-18 |
+| US-15 | Jako pracownik chcę móc zdjąć aktywną blokadę po podaniu uzasadnienia, aby obsłużyć uzasadnione wyjątki i zachować historię decyzji. | FR-19 |
 
 ## 7. Powiązanie zmian CR-01 oraz CR-02
 
@@ -105,7 +108,7 @@ Zmiana obejmuje:
 Zmiana CR-02 wprowadza mechanizm blokowania konta użytkownika na 30 dni w przypadku zwrotu sprzętu ponad 3 dni po terminie oraz rejestrowanie zdjęcia blokady z uzasadnieniem.
 
 Zmiana obejmuje:
-- dodanie wymagań FR-17, FR-18 oraz FR-19 do macierzy śledzenia;
+- dodanie wymagań FR-17, FR-18 oraz FR-19 i powiązanych historyjek US-13, US-14 oraz US-15 do macierzy śledzenia;
 - dodanie reguł biznesowych BR-08 oraz BR-09 wraz z powiązaniami i ograniczeniami;
 - dodanie encji/tabeli `BLOKADA` oraz powiązanych ograniczeń w `erd.md` i `schemat.md`;
 - przeniesienie kolumny powiązań z tabelami i ograniczeniami bezpośrednio do głównej macierzy wymagań funkcjonalnych.
@@ -122,4 +125,4 @@ Powiązania z procesami P-01, P-02, P-03 i P-04 mają charakter roboczy i powinn
 
 - Przeniesienie kolumny z tabelami i ograniczeniami do głównej macierzy wymagań funkcjonalnych, dodanie FR-17–FR-19 oraz reguł BR-08–BR-09 (CR-02).
 - Uzupełnienie powiązań wymagań z przypadkami użycia.
-- Aktualizacja macierzy śledzenia wymagań.
+- Uzupełnienie historyjek US-13–US-15 dla FR-17–FR-19 oraz korekta powiązań procesów, przypadków użycia i reguły BR-09.
