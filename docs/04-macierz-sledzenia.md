@@ -38,9 +38,9 @@ Macierz umożliwia sprawdzenie, czy wszystkie wymagania zostały uwzględnione w
 | N-08 | FR-14 | — | Should | P-02 | PU-05 | Wypożyczenie / Zwrócone | `WYPOZYCZENIE` — `FK id_uzytkownika`, historia wypożyczeń |
 | N-04, N-06 | FR-15 | US-11 | Must | P-01, P-02 | PU-04, PU-05 | Wypożyczenie / Aktywne | `WYPOZYCZENIE` — `status`, `termin_zwrotu` |
 | N-02, N-03, N-07 | FR-16 | US-12 | Should | P-01, P-02, P-03 | PU-01, PU-05, PU-06 | Sprzęt / Dobry, Uszkodzony, Wymaga kontroli | `SPRZET` — `stan_techniczny` (`CHECK` na wartości CR-01) |
-| — | FR-17 | US-13 | Must | P-02, P-04 | PU-05 | Wypożyczenie / Blokada | `WYPOZYCZENIE` (`termin_zwrotu`, `data_zwrotu`), `BLOKADA` (`data_od`, `data_do`) — sprawdzenie opóźnienia i nałożenie blokady przy zwrocie ponad 3 dni po terminie |
-| — | FR-18 | US-14 | Must | P-01, P-04 | PU-04 | Użytkownik / Blokada | `BLOKADA` (`id_uzytkownika`, `data_od`, `data_do`), `UZYTKOWNIK` — sprawdzenie aktywnej blokady przed utworzeniem wypożyczenia i odrzucenie próby (BR-08) |
-| — | FR-19 | US-15 | Must | P-04 | — | Blokada / Użytkownik / Pracownik | `BLOKADA` (`data_zdjecia`, `zdjeta_przez`, `powod_zdjecia`) — zdjęcie aktywnej blokady przez pracownika po podaniu uzasadnienia (BR-09) |
+| N-11 | FR-17 | US-13 | Must | P-02, P-04 | PU-05 | Wypożyczenie / Blokada | `WYPOZYCZENIE` (`termin_zwrotu`, `data_zwrotu`), `BLOKADA` (`data_od`, `data_do`) — sprawdzenie opóźnienia i nałożenie blokady przy zwrocie ponad 3 dni po terminie |
+| N-11 | FR-18 | US-14 | Must | P-01, P-04 | PU-04 | Użytkownik / Blokada | `BLOKADA` (`id_uzytkownika`, `data_od`, `data_do`), `UZYTKOWNIK` — sprawdzenie aktywnej blokady przed utworzeniem wypożyczenia i odrzucenie próby (BR-08) |
+| N-11 | FR-19 | US-15 | Must | P-04 | — | Blokada / Użytkownik / Pracownik | `BLOKADA` (`data_zdjecia`, `zdjeta_przez`, `powod_zdjecia`) — zdjęcie aktywnej blokady przez pracownika po podaniu uzasadnienia (BR-09) |
 
 ## 4. Macierz śledzenia wymagań niefunkcjonalnych
 
