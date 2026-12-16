@@ -136,4 +136,5 @@ Powiązania z procesami P-01, P-02 i P-03 mają charakter wstępny i powinny zos
 
 ## Historia zmian
 
+- Uzupełnienie powiązań wymagań z przypadkami użycia.
 - Aktualizacja macierzy śledzenia wymagań.
