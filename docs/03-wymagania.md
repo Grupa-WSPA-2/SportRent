@@ -187,3 +187,11 @@ Kryteria akceptacji określają warunki, które muszą zostać spełnione, aby u
 5. Priorytety MoSCoW mogą zostać zmienione po konsultacji z klientem i analizie procesów AS-IS / TO-BE.
 6. Kryteria Given/When/Then dotyczą wszystkich historyjek oznaczonych jako Must.
 7. W ramach zmiany CR-01 zaproponowano rozszerzenie wymagań o FR-16 dotyczące stanu technicznego sprzętu. Zmiana wymaga zatwierdzenia przez zespół.
+
+### Decyzja dotycząca zakresu wersji 1 (v1)
+Na podstawie odpowiedzi klienta (`docs/Pytania otwarte.md`, pytania 5, 16, 17, 18, 19) z zakresu pierwszej wersji systemu (v1) wyłączono (**Won't w wersji 1**):
+- rezerwacje online i potwierdzanie rezerwacji,
+- przedłużanie czasu wypożyczenia,
+- płatności online, naliczanie opłat za opóźnienie oraz obsługę kaucji.
+
+Wersja 1 obejmuje bezpośrednią rejestrację wypożyczenia oraz zwrotu sprzętu przez pracownika w wypożyczalni.
