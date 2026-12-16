@@ -133,3 +133,7 @@ Macierz śledzenia wymagań przedstawia powiązania pomiędzy potrzebami użytko
 Dzięki macierzy możliwe jest sprawdzenie kompletności wymagań oraz kontrolowanie ich realizacji na kolejnych etapach projektu SportRent.
 
 Powiązania z procesami P-01, P-02 i P-03 mają charakter wstępny i powinny zostać zweryfikowane po przygotowaniu oraz przeglądzie diagramów BPMN.
+
+## Historia zmian
+
+- Uzupełnienie powiązań wymagań z przypadkami użycia.
