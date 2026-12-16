@@ -1,20 +1,25 @@
+
 # Diagram ERD — SportRent
 
 **Projekt:** System wypożyczalni sprzętu sportowego  
-**Wersja:** 1.0
+**Wersja:** 1.1 (z uwzględnieniem CR-01 oraz CR-02)
 
 ## 1. Cel dokumentu
 
-Celem dokumentu jest przedstawienie struktury danych systemu SportRent oraz relacji pomiędzy głównymi encjami.
+Celem dokumentu jest przedstawienie struktury danych systemu SportRent oraz relacji pomiędzy głównymi encjami w zakresie wersji 1 (`v1`).
 
-Model obejmuje użytkowników, sprzęt sportowy oraz wypożyczenia.
+Model obejmuje użytkowników (w tym pracowników i klientów), sprzęt sportowy, wypożyczenia oraz blokady kont użytkowników (`CR-02`).
 
 ## 2. Diagram ERD
 
 ```mermaid
 erDiagram
     UZYTKOWNIK ||--o{ WYPOZYCZENIE : realizuje
+    UZYTKOWNIK ||--o{ WYPOZYCZENIE : obsluguje
     SPRZET ||--o{ WYPOZYCZENIE : dotyczy
+    UZYTKOWNIK ||--o{ BLOKADA : podlega
+    WYPOZYCZENIE ||--o{ BLOKADA : powoduje
+    UZYTKOWNIK ||--o{ BLOKADA : zdejmuje
 
     UZYTKOWNIK {
         int id_uzytkownika PK
@@ -41,37 +46,21 @@ erDiagram
         int id_wypozyczenia PK
         int id_uzytkownika FK
         int id_sprzetu FK
+        int id_pracownika FK
         date data_wypozyczenia
         date termin_zwrotu
         date data_zwrotu
         string status
         string opis_uszkodzenia
     }
-```
 
-## 3. Opis encji
-
-### Użytkownik
-
-Encja przechowuje dane użytkowników systemu oraz informacje niezbędne do uwierzytelniania i określania uprawnień.
-
-### Sprzęt
-
-Encja przechowuje informacje o wyposażeniu sportowym dostępным w systemie, jego cenie, statusie dostępności oraz stanie technicznym.
-
-### Wypożyczenie
-
-Encja przechowuje informacje o wypożyczeniu sprzętu przez użytkownika, terminie zwrotu oraz rzeczywistej dacie zwrotu.
-
-## 4. Relacje
-
-- Jeden użytkownik może posiadać wiele wypożyczeń.
-- Jedno wypożyczenie należy do jednego użytkownika.
-- Jeden sprzęt może występować w wielu wypożyczeniach w różnych okresach.
-- Jedno wypożyczenie dotyczy jednego egzemplarza sprzętu.
-
-## 5. Uwagi
-
-Model przedstawia podstawową strukturę danych systemu SportRent.
-
-Nazwy encji i atrybutów powinny być zgodne z diagramem klas oraz dokumentacją modelu dziedzinowego projektu.
+    BLOKADA {
+        int id_blokady PK
+        int id_uzytkownika FK
+        int id_wypozyczenia FK
+        date data_od
+        date data_do
+        date data_zdjecia
+        int zdjeta_przez FK
+        string powod_zdjecia
+    }
