@@ -16,6 +16,7 @@
 | N-08 | Pracownik potrzebuje przeglądać historię wypożyczeń. | Wywiad 1 |
 | N-09 | Użytkownik potrzebuje łatwego i zrozumiałego interfejsu. | Założenie zespołu |
 | N-10 | Użytkownik potrzebuje ochrony swoich danych. | Założenie zespołu |
+| N-11 | Wypożyczalnia potrzebuje egzekwować zasady terminowego zwrotu sprzętu oraz kontrolować blokady użytkowników. | Założenie zespołu (CR-02; do potwierdzenia) |
 
 ## 2. Wymagania funkcjonalne (FR)
 
@@ -44,9 +45,9 @@ Priorytety według metody MoSCoW:
 | FR-14 | System powinien umożliwiać przeglądanie historii wypożyczeń. | N-08 | Should |
 | FR-15 | System powinien umożliwiać pracownikowi przeglądanie aktualnych wypożyczeń wraz z terminami zwrotu. | N-04, N-06 | Must |
 | FR-16 | System powinien umożliwiać pracownikowi określanie i aktualizowanie stanu technicznego sprzętu oraz wyświetlać tę informację klientowi. | N-02, N-03, N-07 | Should |
-| FR-17 | System musi automatycznie sprawdzić opóźnienie podczas rejestracji zwrotu sprzętu i nałożyć blokadę, jeśli opóźnienie przekracza 3 dni. |  | Must |
-| FR-18 | System musi sprawdzić, czy użytkownik posiada aktywną blokadę przed utworzeniem nowego wypożyczenia. W przypadku aktywnej blokady system odrzuca próbę wypożyczenia. |  | Must |
-| FR-19 | System musi umożliwić pracownikowi zdjęcie aktywnej blokady po podaniu uzasadnienia oraz zapisać dane pracownika i powód zdjęcia blokady. |  | Must |
+| FR-17 | System musi automatycznie sprawdzić opóźnienie podczas rejestracji zwrotu sprzętu i nałożyć blokadę na 30 dni, jeśli opóźnienie przekracza 3 dni. | N-11 | Must |
+| FR-18 | System musi sprawdzić, czy użytkownik posiada aktywną blokadę przed utworzeniem nowego wypożyczenia. W przypadku aktywnej blokady system odrzuca próbę wypożyczenia. | N-11 | Must |
+| FR-19 | System musi umożliwić pracownikowi zdjęcie aktywnej blokady po podaniu uzasadnienia oraz zapisać dane pracownika i powód zdjęcia blokady. | N-11 | Must |
 
 ## 3. Wymagania niefunkcjonalne (NFR)
 
@@ -76,8 +77,8 @@ Reguły biznesowe określają zasady działania wypożyczalni niezależnie od sp
 | BR-05 | Po zarejestrowaniu zwrotu system powinien zaktualizować status sprzętu. | FR-11, FR-12 |
 | BR-06 | Sprzęt oznaczony jako uszkodzony lub wymagający kontroli nie może otrzymać statusu „Dostępny”, dopóki pracownik nie potwierdzi, że jest sprawny. | FR-07, FR-13, FR-16 |
 | BR-07 | Każde wypożyczenie musi być powiązane z konkretnym klientem i konkretnym egzemplarzem sprzętu. | FR-08, FR-14 |
-| BR-08 | Jeżeli użytkownik zwróci wypożyczony sprzęt ponad 3 dni po wyznaczonym terminie zwrotu, system nakłada na niego blokadę możliwości wypożyczania sprzętu na 30 dni. 
-| BR-09 | Pracownik działu może zdjąć aktywną blokadę użytkownika wyłącznie po podaniu uzasadnienia. System zapisuje informację o pracowniku, który zdjął blokadę, oraz uzasadnienie.
+| BR-08 | Jeżeli użytkownik zwróci wypożyczony sprzęt ponad 3 dni po wyznaczonym terminie zwrotu, system nakłada na niego blokadę możliwości wypożyczania sprzętu na 30 dni. | FR-17, FR-18 |
+| BR-09 | Pracownik może zdjąć aktywną blokadę użytkownika wyłącznie po podaniu uzasadnienia. System zapisuje informację o pracowniku, który zdjął blokadę, oraz uzasadnienie. | FR-19 |
 
 ## 5. Historyjki użytkownika (User Stories)
 
@@ -178,15 +179,38 @@ Kryteria akceptacji określają warunki, które muszą zostać spełnione, aby u
 - When: Pracownik próbuje ustawić status sprzętu jako „Dostępny”.
 - Then: System nie pozwala ustawić statusu „Dostępny”, dopóki pracownik nie potwierdzi, że sprzęt jest sprawny.
 
+**US-13 — Kontrola opóźnienia i nałożenie blokady przy zwrocie**
+
+- Given: Istnieje aktywne wypożyczenie, a termin zwrotu minął.
+- When: Pracownik rejestruje zwrot sprzętu z opóźnieniem przekraczającym 3 dni.
+- Then: System rejestruje zwrot i nakłada na użytkownika blokadę możliwości wypożyczania na 30 dni.
+
+**US-14 — Weryfikacja aktywnej blokady przed wypożyczeniem**
+
+- Given: Użytkownik posiada aktywną blokadę.
+- When: Pracownik próbuje utworzyć dla niego nowe wypożyczenie.
+- Then: System odrzuca próbę utworzenia wypożyczenia i informuje o aktywnej blokadzie.
+
+- Given: Użytkownik nie posiada aktywnej blokady.
+- When: Pracownik rejestruje wypożyczenie i pozostałe warunki są spełnione.
+- Then: System pozwala kontynuować rejestrację wypożyczenia.
+
+**US-15 — Zdjęcie aktywnej blokady**
+
+- Given: Użytkownik posiada aktywną blokadę, a pracownik jest uprawniony do jej zdjęcia.
+- When: Pracownik podaje uzasadnienie i potwierdza zdjęcie blokady.
+- Then: System oznacza blokadę jako zdjętą oraz zapisuje datę zdjęcia, identyfikator pracownika i uzasadnienie.
+
 ## 6. Uwagi i założenia
 
 1. Lista potrzeb i wymagań jest wstępna i powinna zostać zweryfikowana na podstawie wywiadu z klientem oraz decyzji zespołu.
-2. Reguły biznesowe BR-01–BR-07 są propozycjami zespołu i wymagają potwierdzenia.
+2. Reguły biznesowe BR-01–BR-07 są propozycjami zespołu i wymagają potwierdzenia. Reguły BR-08 i BR-09 dodano w ramach CR-02; również wymagają potwierdzenia przed uznaniem ich za zatwierdzone zasady klienta.
 3. Wymaganie NFR-02 zawiera proponowany limit 3 sekund. Warunki testowania i obciążenie systemu powinny zostać doprecyzowane.
 4. Wymagania dotyczące rezerwacji sprzętu z wyprzedzeniem, płatności, kaucji i automatycznych powiadomień nie zostały uwzględnione, ponieważ wymagają dodatkowego potwierdzenia.
 5. Priorytety MoSCoW mogą zostać zmienione po konsultacji z klientem i analizie procesów AS-IS / TO-BE.
-6. Kryteria Given/When/Then dotyczą wszystkich historyjek oznaczonych jako Must.
+6. Kryteria Given/When/Then zostały opisane dla historyjek US-01–US-15, w tym dla historyjek Must oraz wybranych historyjek o niższym priorytecie.
 7. W ramach zmiany CR-01 zaproponowano rozszerzenie wymagań o FR-16 dotyczące stanu technicznego sprzętu. Zmiana wymaga zatwierdzenia przez zespół.
+8. W ramach zmiany CR-02 dodano potrzebę N-11, wymagania FR-17–FR-19, reguły BR-08–BR-09 oraz historyjki US-13–US-15. N-11 i powiązane zasady są propozycją zespołu i wymagają potwierdzenia przez klienta.
 
 ### Decyzja dotycząca zakresu wersji 1 (v1)
 Na podstawie odpowiedzi klienta (`docs/Pytania otwarte.md`, pytania 5, 16, 17, 18, 19) z zakresu pierwszej wersji systemu (v1) wyłączono (**Won't w wersji 1**):
