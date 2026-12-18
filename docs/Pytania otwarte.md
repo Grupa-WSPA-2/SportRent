@@ -39,7 +39,7 @@ Odpowiedź klienta: Tak. Każdy użytkownik musi posiadać konto, a wypożyczeni
 
 Pytanie: Jakie dane użytkowników powinien gromadzić i przechowywać system?
 
-Odpowiedź klienta: System powinien przechowywać podstawowe dane potrzebne do identyfikacji użytkownika i obsługi wypożyczeń, takie jak imię, nazwisko, adres e-mail i dane logowania.
+Odpowiedź klienta: System powinien przechowywać podstawowe dane potrzebne do identyfikacji użytkownika i obsługi wypożyczeń, takie jak imię, nazwisko, adres e-mail i dane logowania...
 
 8. Dodawanie sprzętu
 
