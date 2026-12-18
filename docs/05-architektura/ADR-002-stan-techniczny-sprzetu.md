@@ -27,7 +27,7 @@ Takie rozwiązanie pozwala:
 - Konieczna jest aktualizacja modelu danych.
 - Konieczna jest walidacja dozwolonych wartości.
 - Logika wypożyczania musi uwzględniać stan techniczny.
-- Interfejs użytkownika powinien prezentować stan sprzętu.
+- Interfejs użytkownika powinien prezentować stan sprzętu;
 
 ## Powiązanie
 CR-01 — Dodanie informacji o stanie technicznym sprzętu.
