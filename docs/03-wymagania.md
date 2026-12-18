@@ -49,6 +49,7 @@ Priorytety według metody MoSCoW:
 | FR-18 | System musi sprawdzić, czy użytkownik posiada aktywną blokadę przed utworzeniem nowego wypożyczenia. W przypadku aktywnej blokady system odrzuca próbę wypożyczenia. | N-11 | Must |
 | FR-19 | System musi umożliwić pracownikowi zdjęcie aktywnej blokady po podaniu uzasadnienia oraz zapisać dane pracownika i powód zdjęcia blokady. | N-11 | Must |
 
+
 ## 3. Wymagania niefunkcjonalne (NFR)
 
 Kategorie oparte na modelu jakości ISO/IEC 25010.
